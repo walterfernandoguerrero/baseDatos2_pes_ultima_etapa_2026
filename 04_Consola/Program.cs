@@ -59,32 +59,43 @@ namespace _04_Consola
                         Console.WriteLine("\n Opción inválida. Intente de nuevo.");
                         Console.ResetColor();
                         Console.ReadKey();
-                       // PresioneParaContinuar();
+                        // PresioneParaContinuar();
                         break;
                 }
 
             } while (opcion != 5);
 
-            
+
         }
         static void listar()
         {
-            SuperHeroeNegocio negocio = new SuperHeroeNegocio();
-            // 1. Llamamos al método de la capa de negocio que nos devuelve la lista de objetos
-            List<SuperHeroe> listaHeroes = negocio.ListarActivos();
-
-            Console.WriteLine($"\n--- LISTADO DE {listaHeroes.Count} SÚPER HÉROES ACTIVOS ---");
-            Console.WriteLine($"\n ");
-
-            // 2. El ciclo foreach recorre la lista objeto por objeto
-            foreach (SuperHeroe heroe in listaHeroes)
+            Console.Clear();
+            try
             {
-                // Se encarga solo de formatear los textos y controlar los valores NULL con los '??'
-                Console.WriteLine($"ID: {heroe.Id}, NOMBRE: {heroe.Nombre}, PELEAS GANADAS:{heroe.PeleasGanadas}");
+                SuperHeroeNegocio negocio = new SuperHeroeNegocio();
+                // 1. Llamamos al método de la capa de negocio que nos devuelve la lista de objetos
+                List<SuperHeroe> listaHeroes = negocio.ListarActivos();
 
-                Console.WriteLine("----------------------------------------------------------------");
+                Console.WriteLine($"\n--- LISTADO DE {listaHeroes.Count} SÚPER HÉROES ACTIVOS ---");
+                Console.WriteLine($"\n ");
+
+                // 2. El ciclo foreach recorre la lista objeto por objeto
+                foreach (SuperHeroe heroe in listaHeroes)
+                {
+                    // Se encarga solo de formatear los textos y controlar los valores NULL con los '??'
+                    Console.WriteLine($"ID: {heroe.Id}, NOMBRE: {heroe.Nombre}, PELEAS GANADAS:{heroe.PeleasGanadas}");
+
+                    Console.WriteLine(".............................................................");
+                }
             }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Errro de funcionamiento: {ex.ToString()}");
+                
+            }
+            
             Console.ReadKey();
         }
+        
     }
 }
